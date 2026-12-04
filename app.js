@@ -2,22 +2,23 @@
 {
 /* ===== الخطة: 16 أسبوع ===== */
 const PLAN = [
-  ['1 · Deep Learning','Neural nets من الأول: forward/backprop، chain rule، activations، loss functions','MLP بطبقتين بـ NumPy بس، والـ backprop بإيدك على MNIST، مع gradient check','Notebook على GitHub، والـ gradient check بيعدّي','اشرح backprop لـ network بطبقتين على ورقة من غير ما تبص',''],
-  ['1 · Deep Learning','PyTorch: autograd، training loop، train()/eval() مقابل no_grad()، SGD وMomentum وAdam، LR schedulers','نفس الـ MLP بـ PyTorch، training loop من الصفر، وقارن SGD وAdam بـ learning rates مختلفة','مقارنة loss curves للـ optimizers في الـ README','إيه الفرق بين model.eval() و torch.no_grad()؟ وAdam بيعمل إيه زيادة عن SGD؟',''],
-  ['1 · Deep Learning','CNNs: conv، padding وstride، حساب output size والـ params، pooling، BatchNorm، Dropout','CNN على CIFAR-10 من الصفر، واحسب الـ params بإيدك وقارنها بالكود. وحضّر الـ CNN session','CNN accuracy فوق 70% + slides الـ session جاهزة','احسب params وoutput size لـ conv layer من دماغك',''],
-  ['1 · Deep Learning','Vanishing gradients، weight init (He/Xavier)، residual connections، transfer learning','ResBlock بإيدك، وfine-tune لـ ResNet18 pretrained على dataset صغيرة','مقارنة from scratch مقابل transfer learning + تقديم الـ CNN session','ليه الـ residual connections بتحل الـ vanishing gradient؟','آخر الشهر: أعد أسئلة الـ DL في الاختبار وغطّي الاختيارات بإيدك'],
-  ['2 · Classical ML + Python','NumPy: broadcasting، views مقابل copies. Pandas: groupby، merge، vectorization. Python gotchas','EDA وcleaning كامل على dataset حقيقية من Kaggle، وحوّل أي loop لـ vectorized','Notebook EDA نضيف فيه insights مكتوبة','إمتى الـ slicing بيرجع view وإمتى copy؟',''],
-  ['2 · Classical ML + Python','Linear/Logistic regression رياضياً، gradient descent، L1 مقابل L2، bias-variance، Bayes','Logistic regression من الصفر بـ NumPy وقارنه بـ sklearn','نسختك وsklearn بيطلّعوا نتيجة قريبة','ليه L1 بيصفّر weights وL2 لأ؟',''],
-  ['2 · Classical ML + Python','Decision trees، Random Forest (bagging)، Gradient Boosting وXGBoost، PCA','مشروع tabular: sklearn Pipeline + cross-validation + XGBoost من غير data leakage','Pipeline كامل والـ preprocessing جوه الـ CV','الفرق بين bagging وboosting، ومين بيقلل الـ bias ومين الـ variance؟',''],
-  ['2 · Classical ML + Python','Metrics: precision/recall، PR-AUC، imbalanced data، CV strategies (TimeSeriesSplit)، data leakage','كمّل مشروع الأسبوع اللي فات end-to-end وانشره على GitHub بـ README محترم','Repo منشور بنتايج واضحة','إمتى تفضّل recall على precision؟ وليه الـ accuracy مضللة مع الـ imbalance؟','آخر الشهر: أعد أسئلة Classical ML وPython وMath'],
-  ['3 · NLP + Transformers','Tokenization (BPE)، embeddings، تكلفة الـ tokenization بالعربي','درّب BPE tokenizer بـ HF tokenizers، وقيس tokens لكل كلمة عربي مقابل إنجليزي على CVs حقيقية','جدول مقارنة tokens + ملاحظات عن التكلفة','الـ BPE بيحل مشكلة إيه؟',''],
-  ['3 · NLP + Transformers','Attention: Q/K/V، scaling بـ √d_k، causal mask، multi-head، positional encoding وRoPE','Self-attention وTransformer block من الصفر (mini GPT على نص صغير)','Mini GPT بيولّد نص، حتى لو مش مفهوم','ليه بنقسم على √d_k؟ والـ causal mask بيعمل إيه؟','رمضان متوقع يبدأ حوالي 8 فبراير. لو المواعيد اتغيرت، المهم الحد الأدنى'],
-  ['3 · NLP + Transformers','BERT مقابل GPT، KV cache، sampling (temperature، top-p)، LoRA وQLoRA','Embeddings للـ CVs والـ job descriptions في ACUhire، وsemantic matching بسيط كـ baseline','Baseline matching شغال على داتا حقيقية','الـ KV cache بيوفّر إيه وتمنه إيه؟','رمضان: المهم الحد الأدنى'],
-  ['3 · NLP + Transformers','RAG: chunking، hybrid search (BM25 + vectors)، reranking، prompt injection','Hybrid search + reranker في ACUhire','Retrieval أحسن من الـ baseline بأرقام','إمتى الـ vector search لوحده بيفشل؟','رمضان. آخر الشهر: أعد أسئلة NLP وLLM Engineering'],
-  ['4 · ACUhire production','Evaluation: recall@k، MRR، faithfulness، LLM-as-judge وعيوبه، golden set','Eval set من 50 مثال لـ ACUhire، وقيس الـ baseline','Eval script بيطلّع الأرقام بأمر واحد','إزاي تفصل تقييم الـ retrieval عن الـ generation؟','رمضان: المهم الحد الأدنى'],
-  ['4 · ACUhire production','Tool calling، structured outputs، guardrails، الـ bias في قرارات التوظيف','LLM يقيّم الـ shortlist بـ rubric ويطلّع JSON فيه السبب، مع مراجعة بشرية','Scoring بيشرح قراره، ومتقاس على الـ eval set','مين اللي بينفّذ الـ tool فعلاً في الـ tool calling؟','آخر رمضان والعيد تقريباً. أيام العيد راحة'],
-  ['4 · ACUhire production','Docker، FastAPI، streaming، caching، cost وlatency، monitoring وdrift','Dockerize وdeploy لـ ACUhire مع streaming وlogging','ACUhire شغال على link حقيقي','إيه اللي يحصل لو توزيع الـ CVs اتغير بعد 6 شهور؟',''],
-  ['4 · ACUhire production','مراجعة نقط الضعف + أسئلة إنترفيو','README وdemo video لـ ACUhire، وmock interview','أعد الاختبار كله وغطّي الاختيارات (الهدف فوق 75%)','اشرح architecture بتاع ACUhire في 5 دقايق','كمّل تقديم على وظايف طول الخطة، متستناش الأسبوع ده']
+  // [المرحلة، النظري، العملي، التسليم، سؤال الـ recall، ملاحظة، المصدر]
+  ['1 · Deep Learning','Neural nets من الأول: forward/backprop، chain rule، activations، loss functions','MLP بطبقتين بـ NumPy بس، والـ backprop بإيدك على MNIST، مع gradient check','Notebook على GitHub، والـ gradient check بيعدّي','اشرح backprop لـ network بطبقتين على ورقة من غير ما تبص','أول أسبوعين: الـ 15 دقيقة الأخيرة من النظري recall إجباري، اقفل كل حاجة واكتب من دماغك','Karpathy: Zero to Hero، فيديو micrograd · احتياطي: 3Blue1Brown، سلسلة Neural Networks'],
+  ['1 · Deep Learning','PyTorch: autograd، training loop، train()/eval() مقابل no_grad()، SGD وMomentum وAdam، LR schedulers','نفس الـ MLP بـ PyTorch، training loop من الصفر من غير ما تنسخ، وقارن SGD وAdam بـ learning rates مختلفة','مقارنة loss curves للـ optimizers في الـ README','إيه الفرق بين model.eval() و torch.no_grad()؟ وAdam بيعمل إيه زيادة عن SGD؟','اكتب الـ training loop من الصفر 3 مرات في أيام مختلفة لحد ما يطلع من دماغك','PyTorch: Learn the Basics (الـ tutorial الرسمي) · احتياطي: d2l.ai، فصل Optimization Algorithms'],
+  ['1 · Deep Learning','CNNs: conv، padding وstride، حساب output size والـ params، pooling، BatchNorm، Dropout','CNN على CIFAR-10 من الصفر، واحسب الـ params بإيدك وقارنها بالكود. وحضّر الـ CNN session','CNN accuracy فوق 70% + slides الـ session جاهزة','احسب params وoutput size لـ conv layer من دماغك','حضّر الـ CNN session بإنك تشرحها بصوت عالي من غير slides قبل ما تقدّمها','CS231n notes: Convolutional Neural Networks · احتياطي: d2l.ai، فصل CNNs'],
+  ['1 · Deep Learning','Vanishing gradients، weight init (He/Xavier)، residual connections، transfer learning','ResBlock بإيدك، وfine-tune لـ ResNet18 pretrained على dataset صغيرة','مقارنة from scratch مقابل transfer learning + تقديم الـ CNN session','ليه الـ residual connections بتحل الـ vanishing gradient؟','آخر الشهر: أعد امتحان الـ recall كله (الهدف حوالي 25%)','d2l.ai، فصل Modern CNNs (ResNet) · PyTorch: Transfer Learning tutorial'],
+  ['2 · Classical ML + Python','NumPy: broadcasting، views مقابل copies. Pandas: groupby، merge، vectorization. Python gotchas','EDA وcleaning كامل على dataset حقيقية من Kaggle، وحوّل أي loop لـ vectorized','Notebook EDA نضيف فيه insights مكتوبة','إمتى الـ slicing بيرجع view وإمتى copy؟','لو امتحان الـ recall عدّى 30%، ابدأ تقدّم على وظايف من الأسبوع ده','Python Data Science Handbook (Jake VanderPlas)، فصول NumPy وPandas، ببلاش أونلاين'],
+  ['2 · Classical ML + Python','Linear/Logistic regression رياضياً، gradient descent، L1 مقابل L2، bias-variance، Bayes','Logistic regression من الصفر بـ NumPy وقارنه بـ sklearn','نسختك وsklearn بيطلّعوا نتيجة قريبة','ليه L1 بيصفّر weights وL2 لأ؟','','StatQuest: Logistic Regression، وRidge وLasso، وBias and Variance · احتياطي: Hands-On ML، فصل 4'],
+  ['2 · Classical ML + Python','Decision trees، Random Forest (bagging)، Gradient Boosting وXGBoost، PCA','مشروع tabular: sklearn Pipeline + cross-validation + XGBoost من غير data leakage','Pipeline كامل والـ preprocessing جوه الـ CV','الفرق بين bagging وboosting، ومين بيقلل الـ bias ومين الـ variance؟','','StatQuest: Decision Trees، وRandom Forests، وGradient Boost، وXGBoost، وPCA'],
+  ['2 · Classical ML + Python','Metrics: precision/recall، PR-AUC، imbalanced data، CV strategies (TimeSeriesSplit)، data leakage','كمّل مشروع الأسبوع اللي فات end-to-end وانشره على GitHub بـ README محترم','Repo منشور بنتايج واضحة','إمتى تفضّل recall على precision؟ وليه الـ accuracy مضللة مع الـ imbalance؟','آخر الشهر: أعد امتحان الـ recall (الهدف حوالي 45%)','Hands-On ML، فصل 3 (Classification) · sklearn docs: Common pitfalls'],
+  ['3 · NLP + Transformers','Tokenization (BPE)، embeddings، تكلفة الـ tokenization بالعربي','درّب BPE tokenizer بـ HF tokenizers، وقيس tokens لكل كلمة عربي مقابل إنجليزي على CVs حقيقية','جدول مقارنة tokens + ملاحظات عن التكلفة','الـ BPE بيحل مشكلة إيه؟','','Hugging Face LLM Course، فصول Tokenizers · احتياطي: Karpathy، فيديو GPT Tokenizer'],
+  ['3 · NLP + Transformers','Attention: Q/K/V، scaling بـ √d_k، causal mask، multi-head، positional encoding وRoPE','Self-attention وTransformer block من الصفر (mini GPT على نص صغير)','Mini GPT بيولّد نص، حتى لو مش مفهوم','ليه بنقسم على √d_k؟ والـ causal mask بيعمل إيه؟','رمضان متوقع يبدأ حوالي 8 فبراير. لو المواعيد اتغيرت، المهم الحد الأدنى والسؤالين اليوميين','Jay Alammar: The Illustrated Transformer · Karpathy: Let\'s build GPT'],
+  ['3 · NLP + Transformers','BERT مقابل GPT، KV cache، sampling (temperature، top-p)، LoRA وQLoRA','Embeddings للـ CVs والـ job descriptions في ACUhire، وsemantic matching بسيط كـ baseline','Baseline matching شغال على داتا حقيقية','الـ KV cache بيوفّر إيه وتمنه إيه؟','رمضان: المهم الحد الأدنى','Jay Alammar: The Illustrated BERT وThe Illustrated GPT-2 · Hugging Face PEFT docs (LoRA)'],
+  ['3 · NLP + Transformers','RAG: chunking، hybrid search (BM25 + vectors)، reranking، prompt injection','Hybrid search + reranker في ACUhire','Retrieval أحسن من الـ baseline بأرقام','إمتى الـ vector search لوحده بيفشل؟','رمضان. آخر الشهر: أعد امتحان الـ recall (الهدف حوالي 55%)','Chip Huyen: AI Engineering، فصل RAG and Agents'],
+  ['4 · ACUhire production','Evaluation: recall@k، MRR، faithfulness، LLM-as-judge وعيوبه، golden set','Eval set من 50 مثال لـ ACUhire، وقيس الـ baseline','Eval script بيطلّع الأرقام بأمر واحد','إزاي تفصل تقييم الـ retrieval عن الـ generation؟','رمضان: المهم الحد الأدنى','Chip Huyen: AI Engineering، فصول Evaluation · Hamel Husain: Your AI Product Needs Evals'],
+  ['4 · ACUhire production','Tool calling، structured outputs، guardrails، الـ bias في قرارات التوظيف','LLM يقيّم الـ shortlist بـ rubric ويطلّع JSON فيه السبب، مع مراجعة بشرية','Scoring بيشرح قراره، ومتقاس على الـ eval set','مين اللي بينفّذ الـ tool فعلاً في الـ tool calling؟','آخر رمضان والعيد تقريباً. أيام العيد راحة','Docs بتاعة الـ tool use عند الـ LLM provider اللي بتستخدمه · Chip Huyen، فصل RAG and Agents'],
+  ['4 · ACUhire production','Docker، FastAPI، streaming، caching، cost وlatency، monitoring وdrift','Dockerize وdeploy لـ ACUhire مع streaming وlogging','ACUhire شغال على link حقيقي','إيه اللي يحصل لو توزيع الـ CVs اتغير بعد 6 شهور؟','','FastAPI docs (Tutorial) · Docker: Get started · Chip Huyen، فصول Inference Optimization وArchitecture'],
+  ['4 · ACUhire production','مراجعة نقط الضعف + أسئلة إنترفيو','README وdemo video لـ ACUhire، وmock interview','أعد امتحان الـ recall كله (الهدف فوق 65%)','اشرح architecture بتاع ACUhire في 5 دقايق','','قايمة "لسه مش فاهم" + الـ 30 سؤال بتوع الـ recall']
 ];
 const START = new Date(2026, 11, 5);          // السبت 5 ديسمبر 2026
 const N = 112, W = 16;
@@ -47,14 +48,13 @@ let sel = Math.min(Math.max(TODAY, 0), N - 1);
 
 /* ===== البيانات (localStorage) ===== */
 function norm(d) {
-  const o = {days: {}, weeks: {}};
+  const o = {days: {}, weeks: {}, rc: {}, daily: {}};
   if (d && typeof d === 'object') {
-    if (d.days && typeof d.days === 'object') o.days = d.days;
-    if (d.weeks && typeof d.weeks === 'object') o.weeks = d.weeks;
+    for (const k of ['days', 'weeks', 'rc', 'daily']) if (d[k] && typeof d[k] === 'object') o[k] = d[k];
   }
   return o;
 }
-let S = {days: {}, weeks: {}};
+let S = norm(null);
 try { const raw = localStorage.getItem(KEY); if (raw) S = norm(JSON.parse(raw)); } catch (e) {}
 let saveT = 0;
 function save() {
@@ -209,7 +209,7 @@ function renderGrid() {
 function renderWeek() {
   const w = DAYS[sel].w, p = PLAN[w - 1], s = wStatus(w), x0 = DAYS[(w - 1) * 7];
   $('wTitle').textContent = `الأسبوع ${w} · من ${x0.d.getDate()} ${MN[x0.d.getMonth()]}`;
-  $('wPhase').textContent = p[0]; $('wT').textContent = p[1]; $('wP').textContent = p[2]; $('wD').textContent = p[3]; $('wQ').textContent = p[4];
+  $('wPhase').textContent = p[0]; $('wT').textContent = p[1]; $('wP').textContent = p[2]; $('wD').textContent = p[3]; $('wQ').textContent = p[4]; $('wS').textContent = p[6];
   const n = $('wN'); n.hidden = !p[5]; n.textContent = p[5];
   $('seg').innerHTML = ST.map((t, k) => `<button class="s${k}" data-s="${t}" aria-pressed="${t === s}">${t}</button>`).join('');
 }
@@ -217,7 +217,7 @@ function renderWeeks() {
   const cur = DAYS[sel].w;
   $('weeks').innerHTML = PLAN.map((p, j) => {
     const w = j + 1, s = wStatus(w), k = ST.indexOf(s), x0 = DAYS[j * 7];
-    return `<details${w === cur ? ' open' : ''}><summary><span class="n s${k}">${w}</span><span class="ti">${esc(p[0])}<small>من ${x0.d.getDate()} ${MN[x0.d.getMonth()]}</small></span><span class="pill s${k}">${s}</span></summary><div class="body"><p><b>نظري:</b> ${esc(p[1])}</p><p><b>عملي:</b> ${esc(p[2])}</p><p><b>التسليم:</b> ${esc(p[3])}</p><button class="go" data-w="${w}">افتح الأسبوع ده</button></div></details>`;
+    return `<details${w === cur ? ' open' : ''}><summary><span class="n s${k}">${w}</span><span class="ti">${esc(p[0])}<small>من ${x0.d.getDate()} ${MN[x0.d.getMonth()]}</small></span><span class="pill s${k}">${s}</span></summary><div class="body"><p><b>نظري:</b> ${esc(p[1])}</p><p><b>عملي:</b> ${esc(p[2])}</p><p><b>التسليم:</b> ${esc(p[3])}</p><p><b>المصدر:</b> ${esc(p[6])}</p><button class="go" data-w="${w}">افتح الأسبوع ده</button></div></details>`;
   }).join('');
 }
 function renderQs() {
@@ -226,7 +226,67 @@ function renderQs() {
     ? items.map(x => `<li><small>${esc(dLabel(x))}</small>${esc(dayData(x.k).q)}</li>`).join('')
     : '<li class="empty" style="background:none;padding:0">لما تكتب حاجة في "لسه مش فاهم" هتلاقيها هنا عشان تراجعها.</li>';
 }
-function renderAll(animate) { renderToday(); renderStats(); renderEditor(animate); renderGrid(); renderWeek(); renderWeeks(); renderQs(); }
+function renderAll(animate) { renderToday(); renderStats(); renderEditor(animate); renderRecall(); renderGrid(); renderWeek(); renderWeeks(); renderQs(); }
+
+
+/* ===== سؤالين النهارده (Leitner boxes) ===== */
+const GAPS = [1, 2, 4, 8, 16];                 // كل درجة بترجع بعد كام يوم
+const RC = typeof RECALL !== 'undefined' ? RECALL : [];
+const addDays = (k, n) => { const [y, m, d] = k.split('-').map(Number); return keyOf(new Date(y, m - 1, d + n)); };
+const card = id => S.rc[id] || {box: 0, next: ''};
+function pickFor(dayKey, n, exclude = []) {
+  return RC.filter(q => !exclude.includes(q.id) && card(q.id).next <= dayKey)
+    .sort((x, y) => card(x.id).box - card(y.id).box || (card(x.id).next || '').localeCompare(card(y.id).next || '') || (x.id * 7) % 30 - (y.id * 7) % 30)   // * 7 عشان المواضيع تتلخبط بدل ما تيجي بالترتيب
+    .slice(0, n).map(q => q.id);
+}
+function todaysIds() {
+  const k = keyOf(new Date());
+  if (!Array.isArray(S.daily[k])) {
+    S.daily[k] = pickFor(k, 2);
+    const keys = Object.keys(S.daily).sort();      // نحتفظ بآخر 60 يوم بس
+    while (keys.length > 60) delete S.daily[keys.shift()];
+    save();
+  }
+  return S.daily[k];
+}
+const shownAns = new Set();
+function renderRecall() {
+  if (!RC.length) { $('recall').hidden = true; return; }
+  const k = keyOf(new Date()), ids = todaysIds();
+  const learned = RC.filter(q => card(q.id).box >= 3).length;
+  $('rStat').textContent = `ثابتين: ${learned} من ${RC.length}`;
+  $('rList').innerHTML = ids.map(id => {
+    const q = RC.find(x => x.id === id); if (!q) return '';
+    const c = S.rc[id] || {}, done = c.last === k, open = done || shownAns.has(id);
+    return `<div class="rq${done ? ' r' + c.grade : ''}" data-id="${id}">
+      <span class="tag">${esc(q.topic)}${q.code ? ' · كود' : ''}</span>
+      <p class="qq">${q.q}</p>${q.c ? `<pre>${esc(q.c)}</pre>` : ''}
+      ${open ? `<div class="ans">${q.code ? `<pre>${esc(q.ref)}</pre>` : `<p>${esc(q.ref)}</p>`}</div>` : `<button class="reveal" data-a="show">اظهر الإجابة</button>`}
+      ${open && !done ? `<div class="rate"><button class="k2" data-g="2">عرفتها ✓</button><button class="k1" data-g="1">نص نص</button><button class="k0" data-g="0">مكنتش عارفها</button></div>` : ''}
+      ${done ? `<div class="rdone">${['هيرجعلك بكرة', 'هيرجعلك بكرة', `هيرجعلك بعد ${GAPS[Math.min(c.box, GAPS.length - 1)]} يوم`][c.grade]}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+$('rList').addEventListener('click', e => {
+  const box = e.target.closest('.rq'); if (!box) return;
+  const id = +box.dataset.id, k = keyOf(new Date());
+  if (e.target.closest('[data-a="show"]')) { shownAns.add(id); haptic(); renderRecall(); return; }
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const g = +b.dataset.g, c = card(id);
+  const nb = g === 2 ? Math.min(c.box + 1, GAPS.length - 1) : g === 1 ? c.box : 0;
+  S.rc[id] = {box: nb, next: addDays(k, g === 2 ? GAPS[nb] : 1), last: k, grade: g};
+  save(); haptic(g === 2 ? [10, 30, 10] : 8);
+  if (g === 2) { confetti(b); }
+  renderRecall();
+});
+$('rMore').addEventListener('click', () => {
+  const k = keyOf(new Date()), ids = todaysIds();
+  const extra = pickFor(k, 1, ids);
+  const pool = extra.length ? extra : RC.map(q => q.id).filter(id => !ids.includes(id)).sort((x, y) => card(x).box - card(y).box).slice(0, 1);
+  if (!pool.length) { toast('خلصت كل الأسئلة النهارده'); return; }
+  S.daily[k] = [...ids, ...pool]; save(); haptic(); renderRecall();
+  toast('اتضاف سؤال');
+});
 
 /* ===== تعديل الساعات ===== */
 function changeHours(patch) {
@@ -302,7 +362,7 @@ $('file').addEventListener('change', async e => {
 });
 $('reset').addEventListener('click', () => { $('dlgText').textContent = 'هتمسح كل الساعات والملاحظات وحالات الأسابيع. نزّلت نسخة الأول؟'; $('dlg').showModal(); });
 $('dlgNo').addEventListener('click', () => $('dlg').close());
-$('dlgYes').addEventListener('click', () => { S = {days: {}, weeks: {}}; try { localStorage.removeItem(KEY); } catch (e) {} $('dlg').close(); renderAll(true); toast('اتمسح كل حاجة'); });
+$('dlgYes').addEventListener('click', () => { S = norm(null); try { localStorage.removeItem(KEY); } catch (e) {} $('dlg').close(); renderAll(true); toast('اتمسح كل حاجة'); });
 
 /* ===== تسطيب الابليكيشن ===== */
 let deferred = null;

@@ -1,9 +1,9 @@
 // Service worker: بيخزّن ملفات الابليكيشن عشان يفتح من غير نت.
 // لما تعدّل أي ملف، غيّر رقم VERSION عشان الموبايل ينزّل النسخة الجديدة.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `ai-plan-${VERSION}`;
 const FILES = [
-  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './app.js', './recall-data.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
   ...[400, 500, 600, 700].flatMap(w => [`./fonts/plex-arabic-${w}.woff2`, `./fonts/plex-latin-${w}.woff2`])
 ];

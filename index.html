@@ -61,7 +61,14 @@
   <textarea id="tQ" placeholder="دي هتبقى مراجعتك في المواصلات"></textarea>
 </section>
 
-<section class="card" style="--i:2" aria-label="إنجازك يوم بيوم">
+<section class="card" style="--i:2" id="recall" aria-label="سؤالين النهارده">
+  <div class="rhead"><h2>سؤالين النهارده</h2><span class="pill" id="rStat"></span></div>
+  <p class="small" style="margin:0 0 12px">جاوب في دماغك أو بصوت واطي (مثلاً في المواصلات)، وبعدين اظهر الإجابة وقيّم نفسك بأمانة. اللي متعرفهوش هيرجعلك أسرع.</p>
+  <div id="rList"></div>
+  <button class="sb" id="rMore">سؤال كمان</button>
+</section>
+
+<section class="card" style="--i:3" aria-label="إنجازك يوم بيوم">
   <h2>إنجازك يوم بيوم</h2>
   <div class="grid" id="grid"></div>
   <div class="legend">
@@ -71,30 +78,31 @@
   </div>
 </section>
 
-<section class="card plan" style="--i:3" aria-label="خطة الأسبوع">
+<section class="card plan" style="--i:4" aria-label="خطة الأسبوع">
   <h2 id="wTitle"></h2>
   <span class="phase" id="wPhase"></span>
   <dl>
     <div><dt>نظري (ساعة يومياً)</dt><dd id="wT"></dd></div>
     <div><dt>عملي (ساعتين يومياً)</dt><dd id="wP"></dd></div>
     <div><dt>تسليم آخر الأسبوع</dt><dd id="wD"></dd></div>
+    <div><dt>المصدر</dt><dd id="wS"></dd></div>
     <div><dt>سؤال recall تجاوبه من دماغك</dt><dd id="wQ"></dd></div>
   </dl>
   <div class="note" id="wN" hidden></div>
   <div class="seg" id="seg" role="group" aria-label="حالة الأسبوع"></div>
 </section>
 
-<section class="card" style="--i:4" aria-label="كل الأسابيع">
+<section class="card" style="--i:5" aria-label="كل الأسابيع">
   <h2>كل الأسابيع</h2>
   <div class="weeks" id="weeks"></div>
 </section>
 
-<section class="card" style="--i:5" aria-label="لسه مش فاهم">
+<section class="card" style="--i:6" aria-label="لسه مش فاهم">
   <h2>حاجات لسه مش فاهمها</h2>
   <ul class="qs" id="qs"></ul>
 </section>
 
-<section class="card" style="--i:6" aria-label="نسخة احتياطية">
+<section class="card" style="--i:7" aria-label="نسخة احتياطية">
   <h2>نسخة احتياطية</h2>
   <div class="row">
     <button class="sb" id="exp">نزّل نسخة من بياناتك</button>
@@ -105,12 +113,13 @@
   <p class="small">بياناتك متخزنة على الجهاز ده بس. نزّل نسخة كل أسبوع، عشان لو مسحت بيانات المتصفح أو غيرت الموبايل ترجّعها.</p>
 </section>
 
-<p class="small" style="margin-top:24px">الحد الأدنى: ساعة واحدة في اليوم مهما حصل. الهدف: ساعة نظري (7–8) وساعتين عملي (8:15–10:15). رمضان متوقع يبدأ حوالي 8 فبراير، يعني تقريباً من أسبوع 10 لحد 14.</p>
+<p class="small" style="margin-top:24px">الحد الأدنى: ساعة واحدة في اليوم مهما حصل. الهدف: ساعة نظري (7–8) وساعتين عملي (8:15–10:15).<br>الساعة النظري: 5 دقايق تقرا سؤال الأسبوع، و40 دقيقة المصدر، و15 دقيقة تقفل كل حاجة وتكتب من دماغك.<br>امتحان الـ recall بيتعاد آخر كل شهر (أسابيع 4 و8 و12 و16). رمضان متوقع يبدأ حوالي 8 فبراير، يعني تقريباً من أسبوع 10 لحد 14.</p>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="dlg"><p id="dlgText"></p><div class="row"><button class="sb danger" id="dlgYes">أيوه امسح</button><button class="sb" id="dlgNo">لأ</button></div></dialog>
 
+<script src="recall-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
