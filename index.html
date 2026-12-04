@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطة الـ AI</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="متابعة خطة مذاكرة الـ AI يوم بيوم">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خطة AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="head">
+  <div>
+    <h1>خطة الـ AI · 16 أسبوع</h1>
+    <p class="sub" id="todayLine"></p>
+  </div>
+  <div class="tools"><button class="install" id="install" hidden>سطّب الابليكيشن</button></div>
+</header>
+
+<section class="card hero" style="--i:0" aria-label="تقدمك">
+  <div class="ring" id="ring">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle class="val" id="ringVal" cx="60" cy="60" r="52"/></svg>
+    <div class="mid"><div class="pct" id="pct">0%</div><div class="lbl">من أيام المذاكرة</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat" id="stDone"><b id="sDone">0</b><span id="sDoneL">يوم حققت فيه الحد الأدنى</span></div>
+    <div class="stat" id="stStreak"><b><span id="sStreak">0</span> <span class="fire" id="fire" aria-hidden="true"></span></b><span>أيام متتالية من غير قطع</span></div>
+    <div class="stat" id="stWeeks"><b id="sWeeks">0</b><span id="sWeeksL">أسابيع خلصت</span></div>
+    <div class="stat" id="stHours"><b id="sHours">0</b><span>إجمالي ساعات المذاكرة</span></div>
+  </div>
+</section>
+
+<section class="card" style="--i:1" id="day" aria-label="يومك">
+  <div class="dayhead">
+    <div id="dHead"><div class="dtitle" id="dTitle"></div><div class="dsub" id="dSub"></div></div>
+    <div class="nav"><button class="ib" id="prev" aria-label="اليوم اللي قبله">›</button><button class="ib" id="next" aria-label="اليوم اللي بعده">‹</button></div>
+  </div>
+  <div class="steps">
+    <div class="step" id="stepT"><div class="t">نظري (ساعات)</div>
+      <div class="ctrl"><button class="pm" data-k="t" data-d="-0.5" aria-label="قلّل النظري نص ساعة">−</button><b id="vT">0</b><button class="pm plus" data-k="t" data-d="0.5" aria-label="زوّد النظري نص ساعة">+</button></div>
+      <div class="bar"><i id="barT"></i></div><div class="hint">الهدف: ساعة</div></div>
+    <div class="step" id="stepP"><div class="t">عملي (ساعات)</div>
+      <div class="ctrl"><button class="pm" data-k="p" data-d="-0.5" aria-label="قلّل العملي نص ساعة">−</button><b id="vP">0</b><button class="pm plus" data-k="p" data-d="0.5" aria-label="زوّد العملي نص ساعة">+</button></div>
+      <div class="bar"><i id="barP"></i></div><div class="hint">الهدف: ساعتين</div></div>
+  </div>
+  <div class="quick"><button class="qb" id="qMin">الحد الأدنى (ساعة عملي)</button><button class="qb" id="qFull">اليوم كامل (1 + 2)</button></div>
+  <div class="met" id="met" role="status"></div>
+  <label class="f" for="tL">اتعلمت إيه النهارده؟</label>
+  <textarea id="tL" placeholder="سطرين بكلامك من غير ما تبص"></textarea>
+  <label class="f" for="tQ">لسه مش فاهم إيه؟</label>
+  <textarea id="tQ" placeholder="دي هتبقى مراجعتك في المواصلات"></textarea>
+</section>
+
+<section class="card" style="--i:2" aria-label="إنجازك يوم بيوم">
+  <h2>إنجازك يوم بيوم</h2>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span class="sw">أقل <i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g)"></i> أكتر</span>
+    <span><i style="background:#d5d8de;border-radius:50%;transform:scale(.6)"></i> الجمعة راحة</span>
+    <span><i style="background:#fff;box-shadow:0 0 0 2px var(--b)"></i> النهارده</span>
+  </div>
+</section>
+
+<section class="card plan" style="--i:3" aria-label="خطة الأسبوع">
+  <h2 id="wTitle"></h2>
+  <span class="phase" id="wPhase"></span>
+  <dl>
+    <div><dt>نظري (ساعة يومياً)</dt><dd id="wT"></dd></div>
+    <div><dt>عملي (ساعتين يومياً)</dt><dd id="wP"></dd></div>
+    <div><dt>تسليم آخر الأسبوع</dt><dd id="wD"></dd></div>
+    <div><dt>سؤال recall تجاوبه من دماغك</dt><dd id="wQ"></dd></div>
+  </dl>
+  <div class="note" id="wN" hidden></div>
+  <div class="seg" id="seg" role="group" aria-label="حالة الأسبوع"></div>
+</section>
+
+<section class="card" style="--i:4" aria-label="كل الأسابيع">
+  <h2>كل الأسابيع</h2>
+  <div class="weeks" id="weeks"></div>
+</section>
+
+<section class="card" style="--i:5" aria-label="لسه مش فاهم">
+  <h2>حاجات لسه مش فاهمها</h2>
+  <ul class="qs" id="qs"></ul>
+</section>
+
+<section class="card" style="--i:6" aria-label="نسخة احتياطية">
+  <h2>نسخة احتياطية</h2>
+  <div class="row">
+    <button class="sb" id="exp">نزّل نسخة من بياناتك</button>
+    <button class="sb" id="imp">رجّع من نسخة</button>
+    <button class="sb danger" id="reset">امسح كل حاجة</button>
+  </div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+  <p class="small">بياناتك متخزنة على الجهاز ده بس. نزّل نسخة كل أسبوع، عشان لو مسحت بيانات المتصفح أو غيرت الموبايل ترجّعها.</p>
+</section>
+
+<p class="small" style="margin-top:24px">الحد الأدنى: ساعة واحدة في اليوم مهما حصل. الهدف: ساعة نظري (7–8) وساعتين عملي (8:15–10:15). رمضان متوقع يبدأ حوالي 8 فبراير، يعني تقريباً من أسبوع 10 لحد 14.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button class="sb danger" id="dlgYes">أيوه امسح</button><button class="sb" id="dlgNo">لأ</button></div></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
